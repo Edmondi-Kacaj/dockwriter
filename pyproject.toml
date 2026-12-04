@@ -1,0 +1,52 @@
+[project]
+name = "cargo-pack"
+version = "0.2.1"
+description = "Extensible Maven-style build, operation, template rendering, registry publish, and bundle library for Python and uv projects"
+readme = "README.md"
+authors = [
+    { name = "Edmond Kacaj", email = "info@edmondkacaj.com" }
+]
+maintainers = [
+    { name = "Edmond Kacaj", email = "info@edmondkacaj.com" }
+]
+
+requires-python = ">=3.13"
+dependencies = [
+    "docker>=7.2.0"
+]
+
+[project.urls]
+homepage = "https://github.com/edmondkacaj/cargo-pack"
+repository = "https://github.com/edmondkacaj/cargo-pack"
+documentation = "https://github.com/edmondkacaj/cargo-pack#readme"
+issues = "https://github.com/edmondkacaj/cargo-pack/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0",
+    "mypy>=2.4.1",
+    "ruff>=0.17.6",
+]
+
+[project.scripts]
+cargo= "cargo_pack.cli:main"
+
+[project.entry-points."cargo.providers"]
+resource = "cargo_pack.providers.resource:ResourceOperationsProvider"
+property-renderer = "cargo_pack.providers.property_renderer:PropertyTemplateRenderer"
+python-package-publisher = "cargo_pack.providers.python_package_publisher:PythonPackagePublisher"
+docker-builder = "cargo_pack.providers.docker_builder:DockerImageBuilder"
+registry-publisher = "cargo_pack.providers.registry_publisher:ContainerRegistryPublisher"
+zip-packager = "cargo_pack.providers.zip_packager:ZipBundlePackager"
+
+[project.entry-points."cargo.operations"]
+copy = "cargo_pack.operations.copy:CopyOperation"
+move = "cargo_pack.operations.move:MoveOperation"
+remove = "cargo_pack.operations.remove:RemoveOperation"
+mkdir = "cargo_pack.operations.mkdir:MkdirOperation"
+
+
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
