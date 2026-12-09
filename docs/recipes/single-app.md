@@ -50,7 +50,7 @@ jobs:
     permissions: {contents: read, packages: write}
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uvx dockwriter publish
         env:
           DOCKWRITER_REGISTRY_USERNAME: ${{ github.actor }}
