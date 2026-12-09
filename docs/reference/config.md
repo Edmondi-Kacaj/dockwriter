@@ -18,7 +18,7 @@
 | `[[ops]]` | File operations: `copy`, `move`, `mkdir`, `remove` (all write only inside `target/`) |
 | `[docker]` | `enabled`, `builder` (`auto`, `bake`, `cli`, `docker`), `image_name`, `tags`, `dockerfile`, `context`, `target`, `build_args`, `labels`, `oci_labels`, `platforms`, `cache_from`, `cache_to`, `secrets`, `ssh`, `pull`, `no_cache` (see [Docker images](../guide/docker.md)) |
 | `[registry]` | `enabled`, `url`, `repository`, `username_env`, `password_env` |
-| `[python]` | `toolchain`, `lint`, `test`, `typecheck`, `lint_command`, `test_command`, `typecheck_command`, `build`, `publish`, `out_dir`, `publish_url`, `username_env`, `password_env` (see [Python](../guide/python.md)) |
+| `[python]` | `toolchain`, `lint`, `test`, `typecheck`, `lint_command`, `test_command`, `typecheck_command`, `build`, `publish`, `out_dir`, `publish_url`, `username_env`, `password_env`, `skip_existing`, `check_url` (see [Python](../guide/python.md)) |
 | `[compose]` | `enabled`, `file`, `source`, `name`, `packages`, `services`, `volumes`, `networks`, `pin`, `check` (see [Docker Compose](../guide/compose.md)) |
 | `[package.zip]` | `enabled`, `filename`, `include`, `pin_image_ref` |
 

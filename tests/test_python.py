@@ -278,6 +278,40 @@ publish_url = "${index}"
     assert envs[1]["UV_PUBLISH_URL"] == "https://gitlab.example/api/v4/projects/7/packages/pypi"
 
 
+@pytest.mark.parametrize(
+    ("url", "simple"),
+    [
+        (None, "https://pypi.org/simple/"),
+        ("https://test.pypi.org/legacy/", "https://test.pypi.org/simple/"),
+        (
+            "https://gitlab.com/api/v4/projects/7/packages/pypi",
+            "https://gitlab.com/api/v4/projects/7/packages/pypi/simple/",
+        ),
+    ],
+)
+def test_skip_existing_check_url(url: str | None, simple: str) -> None:
+    from dockwriter.providers.python.toolchains import PublishTarget
+
+    assert PublishTarget(url=url).simple_url() == simple
+    assert PublishTarget(url=url, check_url="https://x/simple/").simple_url() == "https://x/simple/"
+
+
+def test_skip_existing(tmp_path: Path, write: Write, calls: Calls) -> None:
+    write(
+        "pyproject.toml",
+        APP
+        + """
+[tool.dockwriter.python]
+toolchain = "uv"
+build = true
+publish = true
+skip_existing = true
+""",
+    )
+    run(tmp_path, "publish")
+    assert calls[1][:4] == ["uv", "publish", "--check-url", "https://pypi.org/simple/"]
+
+
 def test_publish_with_nothing_built_fails(
     tmp_path: Path, write: Write, monkeypatch: pytest.MonkeyPatch
 ) -> None:

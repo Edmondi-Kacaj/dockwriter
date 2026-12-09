@@ -12,6 +12,8 @@ change the config format).
 - `cli` image builder: plain `docker build` and `docker push`. `auto` now
   tries `bake`, then `cli`, then the Docker API.
 - `DOCKWRITER_BUILDER` picks the image builder for one run.
+- `[python] skip_existing` (and `check_url` for uv): a release doesn't fail
+  on a library whose version is already on the index.
 - `packages.<name>.version`/`.name`/`.path` and `images.<name>` for every
   package of the workspace, so a compose template can write its own `image:`
   lines (`packages = []` leaves them alone).

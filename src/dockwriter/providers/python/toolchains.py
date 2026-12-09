@@ -105,6 +105,21 @@ class PublishTarget:
     password: str | None = None
     directory: Path | None = None
     """The folder holding the built files."""
+    skip_existing: bool = False
+    """Skip files the index already has instead of failing."""
+    check_url: str | None = None
+    """The index's simple API, to see what it has (uv only). Default: from ``url``."""
+
+    def simple_url(self) -> str:
+        """``check_url``, or the simple API that usually goes with the upload URL."""
+        if self.check_url:
+            return self.check_url
+        url = (self.url or "https://upload.pypi.org/legacy/").rstrip("/")
+        if url.endswith("upload.pypi.org/legacy"):
+            return "https://pypi.org/simple/"
+        if url.endswith("test.pypi.org/legacy"):
+            return "https://test.pypi.org/simple/"
+        return url.removesuffix("/legacy") + "/simple/"
 
 
 class Toolchain(ABC):
@@ -169,7 +184,10 @@ class UvToolchain(Toolchain):
                 env["UV_PUBLISH_PASSWORD"] = target.password
         elif target.password:
             env["UV_PUBLISH_TOKEN"] = target.password
-        return PublishCommand(["uv", "publish", *(str(f) for f in files)], env)
+        argv = ["uv", "publish"]
+        if target.skip_existing:
+            argv += ["--check-url", target.simple_url()]
+        return PublishCommand([*argv, *(str(f) for f in files)], env)
 
 
 class PoetryToolchain(Toolchain):
@@ -205,6 +223,8 @@ class PoetryToolchain(Toolchain):
         argv = ["poetry", "publish", "--dist-dir", str(dist_dir)]
         if target.url:
             argv += ["--repository", repo]
+        if target.skip_existing:
+            argv.append("--skip-existing")
         return PublishCommand(argv, env)
 
 
@@ -248,7 +268,10 @@ class PipToolchain(Toolchain):
             env["TWINE_PASSWORD"] = target.password
         elif target.username:
             env["TWINE_USERNAME"] = target.username
-        argv = [self.python(project), "-m", "twine", "upload", *(str(f) for f in files)]
+        argv = [self.python(project), "-m", "twine", "upload"]
+        if target.skip_existing:
+            argv.append("--skip-existing")
+        argv += [str(f) for f in files]
         return PublishCommand(argv, env)
 
 

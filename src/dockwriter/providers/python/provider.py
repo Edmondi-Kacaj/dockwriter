@@ -66,6 +66,12 @@ class PythonConfig(SectionModel):
     publish_url: str | None = None
     username_env: str | None = None
     password_env: str | None = None
+    skip_existing: bool = False
+    """Skip files the index already has (a library whose version didn't change
+    in this release) instead of failing."""
+    check_url: str | None = None
+    """uv only: the index's simple API used by ``skip_existing``. Default: the
+    upload URL with ``/simple/`` (PyPI and TestPyPI are known)."""
 
 
 @dataclass(frozen=True)
@@ -238,6 +244,8 @@ class PublishDistributionsStep(Step):
             username=os.environ.get(cfg.username_env) if cfg.username_env else None,
             password=os.environ.get(cfg.password_env) if cfg.password_env else None,
             directory=dists.directory,
+            skip_existing=cfg.skip_existing,
+            check_url=ctx.render(cfg.check_url) if cfg.check_url else None,
         )
         chain = self.provider.toolchain(ctx)
         command = chain.publish(context_project(ctx), dists.files, target)

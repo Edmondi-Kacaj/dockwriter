@@ -32,7 +32,14 @@ test_command = "pytest -q -m 'not slow'"   # run through the toolchain
 build = true
 publish = true
 password_env = "PYPI_TOKEN"        # credentials only from the environment
+skip_existing = true               # a version already on the index is skipped, not an error
 ```
+
+`skip_existing` matters in monorepos: a release tag publishes every package,
+but a library whose version didn't change is already on the index, and
+indexes refuse the same file twice. With uv it runs
+`uv publish --check-url <index>/simple/` (set `check_url` if your index's
+simple API is elsewhere); Poetry and twine get `--skip-existing`.
 
 Turn checks off per run, per package or for the whole workspace:
 
