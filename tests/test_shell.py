@@ -61,7 +61,7 @@ phase = "build"
 shell = true
 after = ["split"]
 order = 1
-run = "cat target/a.txt > target/b.txt && echo ok >> target/b.txt"
+run = "cat target/a.txt > target/b.txt && echo ok>> target/b.txt"
 """,
     )
     run(tmp_path, "build")
