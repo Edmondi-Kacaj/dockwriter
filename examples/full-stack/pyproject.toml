@@ -1,0 +1,20 @@
+# The workspace root: not a package itself, just settings for every package.
+[tool.uv.workspace]
+members = ["libs/*", "services/*"]
+
+[tool.ruff]                       # shared by every Python package
+line-length = 100
+
+[tool.pytest.ini_options]
+addopts = "-q"
+
+[tool.dockwriter.workspace]
+# Default values, used by every package: ${registry}, ${postgres_version}...
+properties = { registry = "ghcr.io/your-org", env = "dev", domain = "localhost", postgres_version = "16", redis_version = "7", worker_replicas = "1" }
+
+# Per-release values. `dockwriter publish --all -P prod` uses these.
+[tool.dockwriter.workspace.profiles.staging]
+properties = { env = "staging", domain = "staging.shop.example", postgres_version = "17" }
+
+[tool.dockwriter.workspace.profiles.prod]
+properties = { env = "prod", domain = "shop.example", postgres_version = "17.2", redis_version = "8", worker_replicas = "3" }

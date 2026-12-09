@@ -1,0 +1,24 @@
+# Run it on a server:
+#   echo $GHCR_TOKEN | docker login ghcr.io -u <user> --password-stdin   # private images
+#   docker compose -f compose.yaml up -d
+services:
+  payments:
+    x-dockwriter-package: acme-payments     # image: filled in by dockwriter
+    ports: ["8080:8080"]
+    environment:
+      DATABASE_URL: postgresql://acme:${POSTGRES_PASSWORD}@db/acme
+    depends_on: [db]
+
+  notifier:
+    x-dockwriter-package: acme-notifier
+    depends_on: [payments]
+
+  db:
+    image: postgres:17-alpine               # from Docker Hub, not built here
+    environment:
+      POSTGRES_USER: acme
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [db:/var/lib/postgresql/data]
+
+volumes:
+  db: {}

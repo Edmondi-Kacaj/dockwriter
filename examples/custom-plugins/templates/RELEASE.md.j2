@@ -1,0 +1,7 @@
+# {{ project.name }} {{ project.version }}
+
+- Release id: `{{ (project.name ~ " " ~ project.version) | slug }}`
+- Built: {{ build.timestamp }}
+{%- if git is defined and git.short_commit is defined %}
+- Commit: {{ git.short_commit }}
+{%- endif %}

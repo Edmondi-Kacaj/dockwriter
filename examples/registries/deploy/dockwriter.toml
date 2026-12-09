@@ -1,0 +1,20 @@
+# The release: a compose file whose images come from ghcr.io (or whatever
+# ${image_registry} is), pinned to digests after `dockwriter publish`.
+[package]
+name = "deploy"
+version = "3.0.2"
+
+[dockwriter]
+depends_on = ["acme-payments", "acme-notifier"]
+
+[dockwriter.compose]
+enabled = true
+source = "compose.yaml"
+# Services marked `x-dockwriter-package` get that package's image. After
+# publish the file is written again with `image: ...@sha256:...`, so the
+# servers run exactly what CI pushed.
+pin = true
+
+[dockwriter.package.zip]
+enabled = true
+pin_image_ref = true

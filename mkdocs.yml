@@ -1,0 +1,61 @@
+# Docs site, built with Zensical (reads this file): uvx zensical serve
+site_name: dockwriter
+site_description: One build command for Python projects and monorepos
+site_url: https://edmondkacaj.github.io/dockwriter/
+repo_url: https://github.com/edmondkacaj/dockwriter
+repo_name: edmondkacaj/dockwriter
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.instant
+    - content.code.copy
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/brightness-4, name: Light mode}
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Why dockwriter: why.md
+  - Examples: examples.md
+  - Guide:
+      - Lifecycle and steps: guide/lifecycle.md
+      - Workspaces and monorepos: guide/workspaces.md
+      - Docker images: guide/docker.md
+      - "Python: tests, lint, wheels": guide/python.md
+      - Docker Compose: guide/compose.md
+      - Registries: guide/registries.md
+      - Profiles and releases: guide/profiles.md
+      - Templates and properties: guide/templates.md
+      - Changing things without editing files: guide/configuration.md
+      - Shell steps: guide/shell-steps.md
+      - Hooks: guide/hooks.md
+      - Plugins: guide/plugins.md
+  - Recipes:
+      - One app: recipes/single-app.md
+      - uv monorepo: recipes/uv-monorepo.md
+      - Poetry: recipes/poetry.md
+      - Frontend: recipes/frontend.md
+  - Reference:
+      - Configuration: reference/config.md
+      - Command line: reference/cli.md
+      - Python API: reference/api.md
+  - Internals:
+      - Architecture: architecture.md
+      - Contributing: contributing.md

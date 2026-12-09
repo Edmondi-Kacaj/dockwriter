@@ -1,0 +1,44 @@
+[project]
+name = "status-page"
+version = "2.1.0"
+description = "dockwriter example: a plain pip + requirements.txt project"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# dockwriter ------------------------------------------------------------------
+# No uv or poetry files, so dockwriter uses pip: tools run with the project's
+# .venv python (`.venv/bin/python -m pytest`). Set it up once with:
+#   python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt -e .
+
+[tool.dockwriter]
+default_phases = ["build"]
+
+[tool.dockwriter.python]
+lint = false                        # no linter in this project
+test_command = "pytest -q"          # runs as: <venv python> -m pytest -q
+
+[tool.dockwriter.docker]
+enabled = true
+tags = ["${project.version}", "${project.version}-${build.date}"]
+platforms = ["linux/amd64", "linux/arm64"]   # one multi-arch image
+build_args = { PYTHON_VERSION = "3.13" }
+oci_labels = true                   # org.opencontainers.image.* labels
+
+[tool.dockwriter.registry]
+enabled = true
+url = "registry.example.com/ops"
+username_env = "REGISTRY_USER"
+password_env = "REGISTRY_TOKEN"

@@ -1,0 +1,25 @@
+[project]
+name = "worker"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+worker = "worker.main:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.dockwriter]
+depends_on = ["api"]
+
+[tool.dockwriter.docker]
+enabled = true
+tags = ["${project.version}", "latest"]
+
+[tool.dockwriter.registry]
+url = "${registry}"

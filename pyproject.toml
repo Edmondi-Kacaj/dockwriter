@@ -1,7 +1,7 @@
 [project]
-name = "cargo-pack"
-version = "0.2.1"
-description = "Extensible Maven-style build, operation, template rendering, registry publish, and bundle library for Python and uv projects"
+name = "dockwriter"
+version = "0.1.0"
+description = "One build command for Python projects and monorepos: tests, Docker images, compose files and releases, configured in pyproject.toml"
 readme = "README.md"
 authors = [
     { name = "Edmond Kacaj", email = "info@edmondkacaj.com" }
@@ -9,44 +9,86 @@ authors = [
 maintainers = [
     { name = "Edmond Kacaj", email = "info@edmondkacaj.com" }
 ]
-
-requires-python = ">=3.13"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["build", "docker", "monorepo", "uv", "compose", "buildx", "ci"]
 dependencies = [
-    "docker>=7.2.0"
+    "docker>=7.2.0",
+    "jinja2>=3.1.6",
+    "pydantic>=2.7",
+    "pyyaml>=6.0.2",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Software Distribution",
+    "Topic :: Software Development :: Build Tools",
+    "Typing :: Typed",
 ]
 
 [project.urls]
-homepage = "https://github.com/edmondkacaj/cargo-pack"
-repository = "https://github.com/edmondkacaj/cargo-pack"
-documentation = "https://github.com/edmondkacaj/cargo-pack#readme"
-issues = "https://github.com/edmondkacaj/cargo-pack/issues"
+homepage = "https://github.com/Edmondi-Kacaj/dockwriter"
+repository = "https://github.com/Edmondi-Kacaj/dockwriter"
+documentation = "https://Edmondi-Kacaj.github.io/dockwriter/"
+changelog = "https://github.com/Edmondi-Kacaj/dockwriter/blob/main/CHANGELOG.md"
+issues = "https://github.com/Edmondi-Kacaj/dockwriter/issues"
 
-[project.optional-dependencies]
+[project.scripts]
+dockwriter = "dockwriter.cli.main:main"
+
+[project.entry-points."dockwriter.plugins"]
+cli = "dockwriter.plugins.builtin:CliPlugin"
+core = "dockwriter.plugins.builtin:CorePlugin"
+info = "dockwriter.plugins.builtin:InfoPlugin"
+files = "dockwriter.plugins.builtin:FilesPlugin"
+shell = "dockwriter.plugins.builtin:ShellPlugin"
+docker = "dockwriter.plugins.builtin:DockerPlugin"
+compose = "dockwriter.plugins.builtin:ComposePlugin"
+python = "dockwriter.plugins.builtin:PythonPlugin"
+bundle = "dockwriter.plugins.builtin:BundlePlugin"
+
+[dependency-groups]
 dev = [
     "pytest>=9.2.0",
     "mypy>=2.4.1",
     "ruff>=0.17.6",
+    "types-pyyaml>=6.0.12.20261206",
 ]
-
-[project.scripts]
-cargo= "cargo_pack.cli:main"
-
-[project.entry-points."cargo.providers"]
-resource = "cargo_pack.providers.resource:ResourceOperationsProvider"
-property-renderer = "cargo_pack.providers.property_renderer:PropertyTemplateRenderer"
-python-package-publisher = "cargo_pack.providers.python_package_publisher:PythonPackagePublisher"
-docker-builder = "cargo_pack.providers.docker_builder:DockerImageBuilder"
-registry-publisher = "cargo_pack.providers.registry_publisher:ContainerRegistryPublisher"
-zip-packager = "cargo_pack.providers.zip_packager:ZipBundlePackager"
-
-[project.entry-points."cargo.operations"]
-copy = "cargo_pack.operations.copy:CopyOperation"
-move = "cargo_pack.operations.move:MoveOperation"
-remove = "cargo_pack.operations.remove:RemoveOperation"
-mkdir = "cargo_pack.operations.mkdir:MkdirOperation"
-
-
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "docs/", "examples/", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["docker", "docker.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

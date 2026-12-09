@@ -1,0 +1,44 @@
+[project]
+name = "acme-invoices"
+version = "0.3.0"
+description = "dockwriter example: a Poetry library published to a package index"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.poetry]
+packages = [{ include = "invoices", from = "src" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=9.2.0"
+ruff = ">=0.8"
+mypy = ">=1.10"
+poethepoet = ">=0.30"
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+# poe tasks: dockwriter runs these instead of its defaults
+# (`poetry run poe lint`, `poetry run poe test`, `poetry run poe typecheck`).
+[tool.poe.tasks]
+lint = "ruff check src tests"
+test = "pytest -q"
+typecheck = "mypy"
+
+# dockwriter ------------------------------------------------------------------
+# No Docker here: this package is a library. `dockwriter publish` lints,
+# type-checks, tests, builds the wheel and uploads it.
+
+[tool.dockwriter.python]
+typecheck = true                                  # off by default; on here
+build = true                                      # wheel + sdist in target/dist
+publish = true
+publish_url = "https://test.pypi.org/legacy/"     # use PyPI's test index here
+password_env = "PYPI_TOKEN"                       # read from the environment only

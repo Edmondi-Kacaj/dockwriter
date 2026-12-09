@@ -1,0 +1,40 @@
+# Copy to .github/workflows/release.yml in your repository.
+# Tags like v3.0.2 publish: images to ghcr.io, the library to GitLab.
+name: release
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write          # lets GITHUB_TOKEN push to ghcr.io/<owner>/...
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - uses: docker/setup-buildx-action@v4
+      - run: uv sync --all-packages
+
+      # Every push: tests, lint, wheels, images, compose file. Nothing leaves CI.
+      - if: github.ref_type != 'tag'
+        run: uvx dockwriter package --all
+
+      # Tags: the same, then push and upload.
+      - if: github.ref_type == 'tag'
+        env:
+          # ghcr.io: the built-in token is enough, no secret to create.
+          DOCKWRITER_REGISTRY_USERNAME: ${{ github.actor }}
+          DOCKWRITER_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          # GitLab package registry: a deploy token with write_package_registry.
+          PYPI_USERNAME: ${{ vars.GITLAB_DEPLOY_TOKEN_USER }}
+          PYPI_PASSWORD: ${{ secrets.GITLAB_DEPLOY_TOKEN }}
+        run: uvx dockwriter publish --all --version "${GITHUB_REF_NAME#v}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: deploy/target/dist/

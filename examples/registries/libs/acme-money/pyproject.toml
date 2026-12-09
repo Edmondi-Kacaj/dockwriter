@@ -1,0 +1,25 @@
+[project]
+name = "acme-money"
+version = "2.1.0"
+description = "Money amounts without float rounding"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/acme_money"]
+
+# A library other teams install: build a wheel and upload it to the GitLab
+# package registry on `dockwriter publish`.
+[tool.dockwriter.python]
+build = true
+publish = true
+publish_url = "${python_index}"          # .../projects/<id>/packages/pypi
+username_env = "PYPI_USERNAME"           # in GitLab CI: gitlab-ci-token
+password_env = "PYPI_PASSWORD"           # in GitLab CI: $CI_JOB_TOKEN

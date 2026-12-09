@@ -1,0 +1,46 @@
+# The stack for {{ env }}.
+#
+# images.<package> is the image each package builds in this run: its tag,
+# or its @sha256 digest once it has been pushed (dockwriter publish).
+# packages.<package>.version is that package's version.
+name: shop-{{ env }}
+
+services:
+  web:
+    image: {{ images.web }}
+    ports: ["80:80"]
+    depends_on: [api]
+    labels:
+      shop.release: "{{ project.version }}"
+      shop.web.version: "{{ packages.web.version }}"
+
+  api:
+    image: {{ images.shop_api }}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://shop:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db/shop
+    depends_on: [db, redis]
+
+  worker:
+    image: {{ images.shop_worker }}
+    env_file: .env
+    environment:
+      API_URL: http://api:8000/api/orders
+    depends_on: [api]
+    deploy:
+      replicas: {{ worker_replicas }}
+
+  # Not built here: the version comes from a property, so each release
+  # (profile) can pin its own. `-P prod` -> postgres:{{ postgres_version }}.
+  db:
+    image: postgres:{{ postgres_version }}
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  db-data: {}

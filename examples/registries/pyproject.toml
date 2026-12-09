@@ -1,0 +1,26 @@
+# A uv workspace whose packages go to three places:
+#   libs/acme-money       wheel  -> GitLab package registry (a private PyPI)
+#   services/payments     image  -> GitHub Container Registry (ghcr.io)
+#   services/notifier     image  -> GitHub Container Registry (ghcr.io)
+#   deploy                compose.yaml that pulls those images from ghcr.io
+[tool.uv.workspace]
+members = ["libs/*", "services/*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+addopts = "-q"
+
+[tool.dockwriter.workspace]
+# Where things are published. Change them here, per profile, or per run
+# (--set image_registry=...). Nothing secret: credentials come from env vars.
+properties = { image_registry = "ghcr.io/your-org", python_index = "https://gitlab.com/api/v4/projects/12345678/packages/pypi" }
+
+# Push the images to GitLab's container registry instead: -P gitlab
+[tool.dockwriter.workspace.profiles.gitlab]
+properties = { image_registry = "registry.gitlab.com/your-group" }   # + acme/payments = project/image
+
+# Or to Amazon ECR: -P aws (log in with `aws ecr get-login-password`)
+[tool.dockwriter.workspace.profiles.aws]
+properties = { image_registry = "123456789012.dkr.ecr.eu-central-1.amazonaws.com" }

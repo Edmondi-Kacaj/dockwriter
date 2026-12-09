@@ -1,0 +1,18 @@
+[project]
+name = "shop"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+[tool.uv.workspace]
+members = ["services/*"]
+
+# ruff and pytest settings for every service.
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+addopts = "-q"
+
+# Settings for every package.
+[tool.dockwriter.workspace]
+properties = { registry = "ghcr.io/your-org" }

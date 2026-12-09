@@ -1,0 +1,22 @@
+[project]
+name = "api"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+api = "api.main:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.dockwriter.docker]
+enabled = true
+tags = ["${project.version}", "latest"]
+
+[tool.dockwriter.registry]
+url = "${registry}"

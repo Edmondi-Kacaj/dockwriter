@@ -1,0 +1,39 @@
+[project]
+name = "acme-payments"
+version = "3.0.2"
+requires-python = ">=3.12"
+dependencies = ["acme-money"]
+
+[project.scripts]
+acme-payments = "payments.main:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv.sources]
+acme-money = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/payments"]
+
+[tool.dockwriter]
+depends_on = ["acme-money"]
+
+[tool.dockwriter.docker]
+enabled = true
+image_name = "acme/payments"           # -> ghcr.io/your-org/acme/payments:3.0.2
+tags = ["${project.version}", "${git.short_commit}"]
+context = "../.."
+dockerfile = "Dockerfile"
+# ghcr.io links the image to its repository through this label, so it shows
+# up on the repo page and inherits its visibility and permissions.
+labels = { "org.opencontainers.image.source" = "https://github.com/your-org/acme" }
+
+[tool.dockwriter.registry]
+enabled = true
+url = "${image_registry}"
+# Credentials: DOCKWRITER_REGISTRY_USERNAME / DOCKWRITER_REGISTRY_PASSWORD

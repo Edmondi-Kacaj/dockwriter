@@ -1,0 +1,37 @@
+# The release: the compose file for the whole stack, its .env, the database
+# init script, and a zip of all of it. Builds no image of its own.
+[package]
+name = "deploy"
+version = "1.4.0"
+
+[dockwriter]
+depends_on = ["shop-api", "shop-worker", "web"]   # their images are built first
+
+# Templates rendered into target/ (Jinja, because of .j2).
+[dockwriter.templates]
+".env.j2" = ".env"
+
+# Plain files copied into target/.
+[[dockwriter.ops]]
+type = "copy"
+src = "db/init.sql"
+dest = "db/init.sql"
+
+[dockwriter.compose]
+enabled = true
+source = "compose.yaml.j2"      # your compose file, rendered with Jinja first
+# The template writes every `image:` itself ({{ images.shop_api }}), so
+# dockwriter shouldn't add or change services for packages:
+packages = []
+# The other way: map services to packages and leave `image:` out of the
+# template; dockwriter then fills it in (and drops `build:`):
+#   packages = { api = "shop-api", worker = "shop-worker", web = "web" }
+
+# Settings can also come from here instead of the template. ${redis_version}
+# comes from the workspace properties, or from the active profile.
+[dockwriter.compose.services.redis]
+image = "redis:${redis_version}-alpine"
+
+[dockwriter.package.zip]
+enabled = true                  # target/dist/deploy-1.4.0-release.zip
+pin_image_ref = true            # after publish: images pinned to @sha256 digests

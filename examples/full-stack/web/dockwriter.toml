@@ -1,0 +1,29 @@
+# The frontend: not Python, so it uses a dockwriter.toml instead of pyproject.toml.
+[package]
+name = "web"
+version = "1.4.0"
+
+[dockwriter]
+depends_on = ["shop-api"]
+
+# Its own tools, as steps: run with Node, before the image is built.
+[[dockwriter.steps]]
+name = "web.test"
+phase = "build"
+run = "npm test"
+order = 10
+
+# nginx config from a Jinja template, written to target/nginx.conf, which the
+# Dockerfile copies in. ${domain} changes per profile.
+[dockwriter.templates]
+"nginx.conf.j2" = "nginx.conf"
+
+[dockwriter.docker]
+enabled = true
+image_name = "shop/web"
+tags = ["${project.version}", "${env}"]
+build_args = { APP_VERSION = "${project.version}" }
+
+[dockwriter.registry]
+enabled = true
+url = "${registry}"

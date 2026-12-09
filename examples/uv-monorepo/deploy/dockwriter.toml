@@ -1,0 +1,22 @@
+# Not a Python package: this folder only writes the compose file for the stack.
+[package]
+name = "deploy"
+
+[dockwriter]
+depends_on = ["api", "worker"]   # their images are built (and pushed) first
+
+[dockwriter.compose]
+enabled = true
+
+[dockwriter.compose.services.api]
+ports = ["8000:8000"]
+
+[dockwriter.compose.services.worker]
+environment = { API_URL = "http://api:8000" }
+
+[dockwriter.compose.services.redis]
+image = "redis:8-alpine"
+
+[dockwriter.package.zip]
+enabled = true          # target/dist/deploy-1.0.0-release.zip with compose.yaml
+pin_image_ref = true    # after publish: images pinned to digests

@@ -8,3 +8,12 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Build output and tool caches
+target/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Personal agent notes
+CLAUDE.local.md

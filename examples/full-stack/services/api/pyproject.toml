@@ -1,0 +1,35 @@
+[project]
+name = "shop-api"
+version = "1.4.0"
+requires-python = ">=3.12"
+dependencies = ["shop-core"]
+
+[project.scripts]
+shop-api = "shop_api.main:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv.sources]
+shop-core = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shop_api"]
+
+[tool.dockwriter]
+depends_on = ["shop-core"]           # test the library first
+
+[tool.dockwriter.docker]
+enabled = true
+image_name = "shop/api"             # ghcr.io/your-org/shop/api
+tags = ["${project.version}", "${env}"]
+context = "../.."                    # the workspace root, so the image can include libs/
+dockerfile = "Dockerfile"            # this package's Dockerfile
+
+[tool.dockwriter.registry]
+enabled = true
+url = "${registry}"
