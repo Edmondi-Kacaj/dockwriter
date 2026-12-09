@@ -1,6 +1,6 @@
 # dockwriter
 
-[![CI](https://github.com/edmondkacaj/dockwriter/actions/workflows/ci.yml/badge.svg)](https://github.com/edmondkacaj/dockwriter/actions/workflows/ci.yml)
+[![CI](https://github.com/Edmondi-Kacaj/dockwriter/actions/workflows/ci.yml/badge.svg)](https://github.com/Edmondi-Kacaj/dockwriter/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/dockwriter)](https://pypi.org/project/dockwriter/)
 [![Python](https://img.shields.io/pypi/pyversions/dockwriter)](https://pypi.org/project/dockwriter/)
 [![License](https://img.shields.io/pypi/l/dockwriter)](LICENSE)
@@ -15,10 +15,10 @@ uvx dockwriter init     # look at the project, write a starter config
 uvx dockwriter build    # lint -> tests -> image -> compose.yaml
 ```
 
-**[Documentation](https://edmondkacaj.github.io/dockwriter/)** ·
-[Getting started](https://edmondkacaj.github.io/dockwriter/getting-started/) ·
-[Recipes](https://edmondkacaj.github.io/dockwriter/recipes/single-app/) ·
-[Why dockwriter](https://edmondkacaj.github.io/dockwriter/why/)
+**[Documentation](https://edmondi-kacaj.github.io/dockwriter/)** ·
+[Getting started](https://edmondi-kacaj.github.io/dockwriter/getting-started/) ·
+[Recipes](https://edmondi-kacaj.github.io/dockwriter/recipes/single-app/) ·
+[Why dockwriter](https://edmondi-kacaj.github.io/dockwriter/why/)
 
 > Status: 0.1, early. The config format may still change before 1.0; changes
 > are listed in the [changelog](CHANGELOG.md).
@@ -88,7 +88,7 @@ Python 3.11+. Docker with buildx is needed only to build images.
 | [uv-monorepo](examples/uv-monorepo) | two services and a compose-only deploy package |
 | [full-stack](examples/full-stack) | shared lib, API, worker, Node frontend, templates, Postgres/Redis, profiles, hooks, release zip |
 
-They're explained in the [examples guide](https://edmondkacaj.github.io/dockwriter/examples/).
+They're explained in the [examples guide](https://edmondi-kacaj.github.io/dockwriter/examples/).
 
 ## Contributing
 

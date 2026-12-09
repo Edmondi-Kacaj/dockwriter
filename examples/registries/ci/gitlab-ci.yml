@@ -37,7 +37,7 @@ variables:
     - curl -LsSf https://astral.sh/uv/install.sh | sh
     - export PATH="$HOME/.local/bin:$PATH"
     - uv sync --all-packages
-    # Until dockwriter is on PyPI: uv tool install git+https://github.com/edmondkacaj/dockwriter
+    # Until dockwriter is on PyPI: uv tool install git+https://github.com/Edmondi-Kacaj/dockwriter
     - uv tool install dockwriter
 
 build:

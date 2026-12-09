@@ -1,7 +1,7 @@
 # Examples
 
 Seven complete projects live in
-[`examples/`](https://github.com/edmondkacaj/dockwriter/tree/main/examples).
+[`examples/`](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples).
 CI builds every one of them for real on each change, so they always work
 with the current version.
 
@@ -37,7 +37,7 @@ then the frontend, then the release.
 
 ## single-app
 
-[`examples/single-app`](https://github.com/edmondkacaj/dockwriter/tree/main/examples/single-app):
+[`examples/single-app`](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/single-app):
 one HTTP service managed with uv.
 
 ```bash
@@ -51,7 +51,7 @@ registry, and a compose file with one port and one environment variable.
 
 ## poetry-lib
 
-[`examples/poetry-lib`](https://github.com/edmondkacaj/dockwriter/tree/main/examples/poetry-lib):
+[`examples/poetry-lib`](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/poetry-lib):
 a library with no Docker at all. Shows that dockwriter isn't only for
 containers.
 
@@ -69,7 +69,7 @@ PYPI_TOKEN=pypi-... dockwriter publish   # ... -> poetry publish to TestPyPI
 
 ## pip-app
 
-[`examples/pip-app`](https://github.com/edmondkacaj/dockwriter/tree/main/examples/pip-app):
+[`examples/pip-app`](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/pip-app):
 setuptools, `requirements.txt` and a virtualenv, the way many older projects
 work.
 
@@ -87,7 +87,7 @@ dockwriter            # default_phases = ["build"]
 
 ## uv-monorepo
 
-[`examples/uv-monorepo`](https://github.com/edmondkacaj/dockwriter/tree/main/examples/uv-monorepo):
+[`examples/uv-monorepo`](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/uv-monorepo):
 two services and a `deploy` folder.
 
 ```bash
@@ -104,7 +104,7 @@ docker compose -f deploy/target/compose.yaml up
 
 ## full-stack
 
-[`examples/full-stack`](https://github.com/edmondkacaj/dockwriter/tree/main/examples/full-stack):
+[`examples/full-stack`](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/full-stack):
 a small shop with every feature in use.
 
 ```text
@@ -157,7 +157,7 @@ deploy/target/
 
 ## registries
 
-[`examples/registries`](https://github.com/edmondkacaj/dockwriter/tree/main/examples/registries):
+[`examples/registries`](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/registries):
 publishing somewhere other than PyPI and Docker Hub.
 
 ```text
@@ -197,7 +197,7 @@ URL and login.
 
 ## custom-plugins
 
-[`examples/custom-plugins`](https://github.com/edmondkacaj/dockwriter/tree/main/examples/custom-plugins):
+[`examples/custom-plugins`](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/custom-plugins):
 what to do when the built-in steps aren't enough. Everything is in the
 folder; nothing to install.
 

@@ -38,7 +38,7 @@ classifiers = [
 [project.urls]
 homepage = "https://github.com/Edmondi-Kacaj/dockwriter"
 repository = "https://github.com/Edmondi-Kacaj/dockwriter"
-documentation = "https://Edmondi-Kacaj.github.io/dockwriter/"
+documentation = "https://edmondi-kacaj.github.io/dockwriter/"
 changelog = "https://github.com/Edmondi-Kacaj/dockwriter/blob/main/CHANGELOG.md"
 issues = "https://github.com/Edmondi-Kacaj/dockwriter/issues"
 

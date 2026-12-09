@@ -1,9 +1,9 @@
 # Docs site, built with Zensical (reads this file): uvx zensical serve
 site_name: dockwriter
 site_description: One build command for Python projects and monorepos
-site_url: https://edmondkacaj.github.io/dockwriter/
-repo_url: https://github.com/edmondkacaj/dockwriter
-repo_name: edmondkacaj/dockwriter
+site_url: https://edmondi-kacaj.github.io/dockwriter/
+repo_url: https://github.com/Edmondi-Kacaj/dockwriter
+repo_name: Edmondi-Kacaj/dockwriter
 edit_uri: edit/main/docs/
 
 theme:
