@@ -15,7 +15,8 @@ def write(tmp_path: Path) -> Callable[[str, str], Path]:
     def _write(rel: str, content: str = "") -> Path:
         path = tmp_path / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(textwrap.dedent(content).lstrip(), encoding="utf-8")
+        # newline="": LF on every OS, like a checkout with LF line endings.
+        path.write_text(textwrap.dedent(content).lstrip(), encoding="utf-8", newline="")
         return path
 
     return _write
