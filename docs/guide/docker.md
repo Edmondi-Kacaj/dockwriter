@@ -42,6 +42,11 @@ never land in a layer, and an exact image digest. It also leaves
 `target/docker-bake.json` behind, so you can see and rerun exactly what was
 built with `docker buildx bake -f target/docker-bake.json`.
 
+A `context` outside the package (`context = "../.."` in a monorepo) is
+passed to bake with `--allow=fs.read=<folder>`, since buildx 0.19 and later
+refuse to read outside the working folder without it. Add the same flag if
+you rerun the bake file by hand.
+
 **When plain `docker build` is enough.** One platform, no cache export, and
 you'd rather read a familiar command in the logs: set `builder = "cli"`.
 dockwriter runs `docker build -t ... -f ... --build-arg ... --label ...`

@@ -116,15 +116,21 @@ class Buildx:
         push: bool = False,
         load: bool = False,
         cwd: Path | None = None,
+        allow_read: list[Path] | None = None,
         what: str = "bake",
     ) -> dict[str, Any]:
         """Run ``docker buildx bake`` and return the metadata per target.
+
+        ``allow_read`` lists folders outside ``cwd`` that the build reads (a
+        context such as ``../..``); recent buildx refuses them without
+        ``--allow=fs.read=<path>``.
 
         Raises:
             LifecycleError: If the command fails or isn't installed.
         """
         argv = [self.docker, "buildx", "bake", "--file", str(file)]
         argv += ["--metadata-file", str(metadata_file)]
+        argv += [f"--allow=fs.read={path}" for path in allow_read or []]
         if push:
             argv.append("--push")
         elif load:

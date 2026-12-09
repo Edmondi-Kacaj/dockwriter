@@ -151,6 +151,7 @@ class BakeBuilder(ImageBuilder):
             push=push,
             load=load,
             cwd=ctx.paths.root,
+            allow_read=_outside(ctx.paths.root, [request.context, request.dockerfile.parent]),
             what=f"[{ctx.name}] docker.build" if not push else f"[{ctx.name}] registry.push",
         )
         entry = metadata.get(target, {})
@@ -175,6 +176,16 @@ class BakeBuilder(ImageBuilder):
         meta = self._run(ctx, request, push=True, load=False)
         digest = meta.get("containerimage.digest")
         return f"{_repository(image.ref)}@{digest}" if digest else None
+
+
+def _outside(root: Path, paths: list[Path]) -> list[Path]:
+    """The folders in ``paths`` that aren't inside ``root``, without duplicates."""
+    found: list[Path] = []
+    for path in paths:
+        resolved = path.resolve()
+        if not resolved.is_relative_to(root.resolve()) and resolved not in found:
+            found.append(resolved)
+    return found
 
 
 class DockerCliBuilder(ImageBuilder):

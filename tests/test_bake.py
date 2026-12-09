@@ -111,6 +111,30 @@ def test_auto_uses_bake_and_writes_the_bake_file(
     assert (image.builder, image.image_id) == ("bake", "sha256:config")
 
 
+def test_context_outside_the_package_is_allowed(
+    tmp_path: Path, write: Write, buildx: FakeBuildx
+) -> None:
+    pkg = tmp_path / "services" / "app"
+    write(
+        "services/app/pyproject.toml",
+        DOCKER_APP.replace(
+            "[tool.dockwriter.registry]", 'context = "../.."\n[tool.dockwriter.registry]'
+        ),
+    )
+    write("services/app/Dockerfile", "FROM scratch\n")
+    run(pkg, "build")
+    (call,) = buildx.bakes()
+    assert f"--allow=fs.read={tmp_path.resolve()}" in call
+
+
+def test_context_inside_the_package_needs_no_allow(
+    tmp_path: Path, write: Write, buildx: FakeBuildx
+) -> None:
+    _app(write)
+    run(tmp_path, "build")
+    assert not [a for a in buildx.bakes()[0] if a.startswith("--allow")]
+
+
 def test_multi_platform_is_not_loaded(tmp_path: Path, write: Write, buildx: FakeBuildx) -> None:
     _app(write, 'platforms = ["linux/amd64", "linux/arm64"]\n')
     run(tmp_path, "build")
