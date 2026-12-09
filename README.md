@@ -3,7 +3,7 @@
 [![CI](https://github.com/Edmondi-Kacaj/dockwriter/actions/workflows/ci.yml/badge.svg)](https://github.com/Edmondi-Kacaj/dockwriter/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/dockwriter)](https://pypi.org/project/dockwriter/)
 [![Python](https://img.shields.io/pypi/pyversions/dockwriter)](https://pypi.org/project/dockwriter/)
-[![License](https://img.shields.io/pypi/l/dockwriter)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/Edmondi-Kacaj/dockwriter/blob/main/LICENSE)
 
 **One build command for Python projects and monorepos.** dockwriter runs your
 tests and linters, builds Docker images with BuildKit, writes compose files
@@ -21,7 +21,7 @@ uvx dockwriter build    # lint -> tests -> image -> compose.yaml
 [Why dockwriter](https://edmondi-kacaj.github.io/dockwriter/why/)
 
 > Status: 0.1, early. The config format may still change before 1.0; changes
-> are listed in the [changelog](CHANGELOG.md).
+> are listed in the [changelog](https://github.com/Edmondi-Kacaj/dockwriter/blob/main/CHANGELOG.md).
 
 ## What it looks like
 
@@ -82,19 +82,21 @@ Python 3.11+. Docker with buildx is needed only to build images.
 
 | Example | What it shows |
 |---|---|
-| [single-app](examples/single-app) | uv, lint, tests, an image and a compose file |
-| [poetry-lib](examples/poetry-lib) | a Poetry library: poe tasks, mypy, wheel published to an index |
-| [pip-app](examples/pip-app) | plain pip and requirements.txt, multi-arch image |
-| [uv-monorepo](examples/uv-monorepo) | two services and a compose-only deploy package |
-| [full-stack](examples/full-stack) | shared lib, API, worker, Node frontend, templates, Postgres/Redis, profiles, hooks, release zip |
+| [single-app](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/single-app) | uv, lint, tests, an image and a compose file |
+| [poetry-lib](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/poetry-lib) | a Poetry library: poe tasks, mypy, wheel published to an index |
+| [pip-app](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/pip-app) | plain pip and requirements.txt, multi-arch image |
+| [uv-monorepo](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/uv-monorepo) | two services and a compose-only deploy package |
+| [full-stack](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/full-stack) | shared lib, API, worker, Node frontend, templates, Postgres/Redis, profiles, hooks, release zip |
+| [registries](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/registries) | a monorepo publishing wheels to the GitLab package registry and images to ghcr.io, with CI files |
+| [custom-plugins](https://github.com/Edmondi-Kacaj/dockwriter/tree/main/examples/custom-plugins) | your own steps, a local plugin and hooks |
 
 They're explained in the [examples guide](https://edmondi-kacaj.github.io/dockwriter/examples/).
 
 ## Contributing
 
-Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md)
-and [the architecture](docs/architecture.md).
+Issues and pull requests are welcome; see [CONTRIBUTING.md](https://github.com/Edmondi-Kacaj/dockwriter/blob/main/CONTRIBUTING.md)
+and [the architecture](https://github.com/Edmondi-Kacaj/dockwriter/blob/main/docs/architecture.md).
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](https://github.com/Edmondi-Kacaj/dockwriter/blob/main/LICENSE)
