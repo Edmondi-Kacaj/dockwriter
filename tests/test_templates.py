@@ -173,7 +173,17 @@ def test_templated_dockerfile_is_built(
     write("docker/Dockerfile.j2", "FROM python:3.13\nLABEL version={{ project.version }}\n")
     run(tmp_path, "build")
     assert _out(tmp_path, "docker/Dockerfile").endswith("version=1.2.0\n")
-    assert fake_docker.images.build_calls[0]["dockerfile"].endswith("target/docker/Dockerfile")
+    dockerfile = Path(fake_docker.images.build_calls[0]["dockerfile"])
+    assert dockerfile.as_posix().endswith("target/docker/Dockerfile")
+
+
+def test_rendering_keeps_the_template_line_endings(tmp_path: Path, write: Write) -> None:
+    _templates(write, '"lf.txt" = "lf.txt"\n"crlf.txt" = "crlf.txt"\n')
+    (tmp_path / "lf.txt").write_bytes(b"version ${project.version}\n")
+    (tmp_path / "crlf.txt").write_bytes(b"version ${project.version}\r\n")
+    run(tmp_path, "render")
+    assert (tmp_path / "target/lf.txt").read_bytes() == b"version 1.2.0\n"
+    assert (tmp_path / "target/crlf.txt").read_bytes() == b"version 1.2.0\r\n"
 
 
 def test_unflatten() -> None:

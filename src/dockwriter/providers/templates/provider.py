@@ -157,15 +157,17 @@ class TemplateSet:
                 )
                 if not self.ctx.dry_run:
                     job.dest.parent.mkdir(parents=True, exist_ok=True)
-                    job.dest.write_text(out, encoding="utf-8")
+                    # newline="" keeps the template's line endings; text mode would
+                    # turn "\n" into "\r\n" on Windows.
+                    job.dest.write_text(out, encoding="utf-8", newline="")
             written.append(job.dest)
         return written
 
 
 def _read_text(path: Path) -> str | None:
-    """The file's text, or None for a binary file."""
+    """The file's text with its line endings as they are, or None for a binary file."""
     try:
-        return path.read_text(encoding="utf-8")
+        return path.read_bytes().decode("utf-8")
     except UnicodeDecodeError:
         return None
 

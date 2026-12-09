@@ -175,7 +175,7 @@ class InitCommand(Command):
                     app.console.out(f"# {target.relative_to(folder)}")
                 app.console.out(shown.rstrip("\n") + "\n")
                 continue
-            target.write_text(content, encoding="utf-8")
+            target.write_text(content, encoding="utf-8", newline="")
             read_manifest(target.parent)  # must still parse
             app.console.info(f"Wrote {target}")
         if not args.print_only:
