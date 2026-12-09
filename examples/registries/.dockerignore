@@ -1,0 +1,7 @@
+# The images are built from this folder (context = "../.."): keep it small.
+.venv
+.uv-cache
+**/target
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache

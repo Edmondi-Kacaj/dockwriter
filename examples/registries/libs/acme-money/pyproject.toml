@@ -23,3 +23,5 @@ publish = true
 publish_url = "${python_index}"          # .../projects/<id>/packages/pypi
 username_env = "PYPI_USERNAME"           # in GitLab CI: gitlab-ci-token
 password_env = "PYPI_PASSWORD"           # in GitLab CI: $CI_JOB_TOKEN
+# Every release tag publishes; when this version is already uploaded, skip it.
+skip_existing = true

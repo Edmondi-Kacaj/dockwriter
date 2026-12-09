@@ -187,6 +187,10 @@ dockwriter publish --all -P gitlab    # same, but images to GitLab's registry
 4. **The compose file** marks services with `x-dockwriter-package`, so it
    pulls from whatever registry the images went to, pinned to digests after
    `publish`.
+5. **`ci/gitlab-ci.yml`** keeps everything on GitLab with no secrets to set
+   up: on a `v*` tag it uploads the wheel to the project's package registry,
+   pushes the images to its container registry, uploads the release zip and
+   creates a GitLab release linking all of them.
 
 See [Where to publish: registries](guide/registries.md) for every registry's
 URL and login.

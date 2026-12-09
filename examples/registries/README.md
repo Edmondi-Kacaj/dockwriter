@@ -48,6 +48,6 @@ uv add acme-money --index https://gitlab.com/api/v4/projects/12345678/packages/p
 | `services/*/pyproject.toml` | `[registry] url`, the `org.opencontainers.image.source` label ghcr.io uses |
 | `deploy/compose.yaml` | `x-dockwriter-package`, pinned to digests after publish |
 | `ci/github-actions.yml` | `GITHUB_TOKEN` for ghcr.io, a GitLab deploy token for the wheel |
-| `ci/gitlab-ci.yml` | `CI_JOB_TOKEN` for the wheel, a GitHub token for ghcr.io |
+| `ci/gitlab-ci.yml` | all on GitLab, no secrets: wheel to the package registry, images to the container registry, release zip, a GitLab release |
 
 Replace `your-org` and the GitLab project id `12345678` with your own.
