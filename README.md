@@ -1,6 +1,6 @@
 # dockwriter
 
-[![CI](https://github.com/Edmondi-Kacaj/dockwriter/actions/workflows/ci.yml/badge.svg)](https://github.com/Edmondi-Kacaj/dockwriter/actions/workflows/ci.yml)
+[![CI](https://github.com/Edmondi-Kacaj/dockwriter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Edmondi-Kacaj/dockwriter/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/dockwriter)](https://pypi.org/project/dockwriter/)
 [![Python](https://img.shields.io/pypi/pyversions/dockwriter)](https://pypi.org/project/dockwriter/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/Edmondi-Kacaj/dockwriter/blob/main/LICENSE)
